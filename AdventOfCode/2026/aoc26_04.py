@@ -70,8 +70,8 @@ if __name__ == '__main__':
 
     pone = sum((counts[string] * n for string, n in zip(*unique_strings)))
 
-
-
     print(f"AOC {year} day {day}  Part One: {pone}")
 
+    string_ptwo = ''.join(text)
+    ptwo = len(barcode(string_ptwo))
     print(f"AOC {year} day {day}  Part Two: {ptwo}")
