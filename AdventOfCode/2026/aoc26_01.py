@@ -48,4 +48,6 @@ if __name__ == '__main__':
 
     print(f"AOC {year} day {day}  Part One: {pone}")
 
+    bottom_3 = vals[ordered[:3]]
+    ptwo = np.prod(bottom_3)
     print(f"AOC {year} day {day}  Part Two: {ptwo}")
