@@ -25,7 +25,7 @@ def barcode(string) -> str:
     string_arr = np.array(list(string))
     uniques = np.unique(string_arr)
 
-    lo = len(uniques) - 1
+    lo = len(uniques) - (1 if '?' in string else 0)
     hi = len(string)
 
     if lo == 0: # Oops, all wildcards!
@@ -60,12 +60,15 @@ if __name__ == '__main__':
     unique_strings = np.unique(text, return_counts=True)
 
 
-    results = {}
+    counts = {}
     ans = {}
     for string in unique_strings[0]:
         ans[string] = barcode(string)
-        results[string] = len(ans[string])
+        counts[string] = len(ans[string])
 
+        # print(string, ans[string], counts[string])
+
+    pone = sum((counts[string] * n for string, n in zip(*unique_strings)))
 
 
 
