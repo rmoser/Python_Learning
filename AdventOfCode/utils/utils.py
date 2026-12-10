@@ -11,11 +11,12 @@ from scipy import ndimage
 from scipy.stats import false_discovery_control
 import pprint
 import os
+from icecream import ic
 
 # Set authentication cookie
 # os.environ["AOC_SESSION"] = "53616c7465645f5fab79c44c7f982d38658bd48d63738c835f50237a72e4bd37116d40298f569e78a54b57ef9f0900ed93e59bceaba192a48151ab8925f76c20"
 
-DEFAULT_TRANSLATE = {ord('1'): '#', ord('0'): '·'}
+DEFAULT_TRANSLATE = {ord('1'): '#', '1': '#', ord('0'): '·', '0': '·'}
 
 class BigInt:
     def __init__(self, value : (int, np.int32, np.int64, BigInt, dict)):
@@ -163,11 +164,15 @@ def show_string(screen, start=None, end=None, path=None, dist=None, translate=No
 
     # Convert to str array
     if np.issubdtype(screen.dtype, np.integer):
-        arr = screen.astype(int).astype(str)
+        arr = screen.astype(int).astype('str')
+    elif np.issubdtype(screen.dtype, object):
+        arr = screen.astype('str')
+    else:
+        arr = screen.copy()
 
-        # Translation from int values to characters
-        if translate:
-            arr = np.char.translate(arr, translate)
+    # Translation from int values to characters
+    if translate:
+        arr = np.char.translate(arr, translate)
 
     else:
         arr = screen.copy()
