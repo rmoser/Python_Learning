@@ -276,7 +276,7 @@ def valid_path(maze, start, end, paths=None, iters=-1, debug=False):
                 new_pos_tuple = tuple(new_pos)
                 if (new_pos < 0).any() or (new_pos >= maze.shape).any():
                     continue
-                if (new_pos == end).all():
+                if (new_pos == end).all() or tuple(new_pos.tolist()) in end:
                     pos_dist[new_pos_tuple] = len(path)  # len(path) includes the start point already, so no need to increment for the end point
                     return path + [new_pos_tuple], pos_dist
                 if new_pos_tuple in pos_dist:  # Shorter path to this point already exists
